@@ -23,6 +23,9 @@
       --p2: #B53149;
       --p2-soft: #FAE8EC;
       --p2-border: #E5B0BC;
+      --p3: #2D6A4F;
+      --p3-soft: #E4F2EB;
+      --p3-border: #9CCAB4;
       --moss: #3A6B52;
       --moss-soft: #E5F0EA;
       --ochre: #8C5A16;
@@ -50,6 +53,9 @@
       --p2: #E86A80;
       --p2-soft: #361B23;
       --p2-border: #6E3041;
+      --p3: #5EC295;
+      --p3-soft: #172E24;
+      --p3-border: #2F664E;
       --moss: #72B390;
       --moss-soft: #1B2E24;
       --ochre: #DFAA55;
@@ -158,11 +164,11 @@
 
     .menu-toggle { display: none; padding: 0 9px; }
 
-    /* Two-Ribbon Bookmark Strip */
+    /* Three-Ribbon Bookmark Strip */
     .ribbon-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 10px;
     }
 
@@ -194,6 +200,7 @@
 
     .ribbon-btn.is-p1::before { background: var(--p1); }
     .ribbon-btn.is-p2::before { background: var(--p2); }
+    .ribbon-btn.is-p3::before { background: var(--p3); }
 
     .ribbon-btn.is-p1:hover {
       background: var(--p1-soft);
@@ -203,6 +210,11 @@
     .ribbon-btn.is-p2:hover {
       background: var(--p2-soft);
       border-color: var(--p2-border);
+    }
+
+    .ribbon-btn.is-p3:hover {
+      background: var(--p3-soft);
+      border-color: var(--p3-border);
     }
 
     .ribbon-meta {
@@ -236,6 +248,7 @@
 
     .ribbon-btn.is-p1 .ribbon-pct { color: var(--p1); }
     .ribbon-btn.is-p2 .ribbon-pct { color: var(--p2); }
+    .ribbon-btn.is-p3 .ribbon-pct { color: var(--p3); }
 
     .ribbon-loc {
       margin: 0;
@@ -264,6 +277,11 @@
       color: #FFFFFF;
     }
 
+    .ribbon-btn.is-p3 .ribbon-cue {
+      background: var(--p3);
+      color: #FFFFFF;
+    }
+
     /* Slim dual-bookmark track integrated along bottom edge of header */
     .journey-track {
       position: relative;
@@ -281,16 +299,18 @@
       background: var(--bg-subtle);
     }
 
-    .journey-fill-p1, .journey-fill-p2 {
+    .journey-fill-p1, .journey-fill-p2, .journey-fill-p3 {
       position: absolute;
       left: 0;
       height: 2px;
       border-radius: 999px;
       transition: width 240ms ease;
+      opacity: 0.7;
     }
 
     .journey-fill-p1 { top: 0; background: var(--p1); }
-    .journey-fill-p2 { bottom: 0; background: var(--p2); }
+    .journey-fill-p2 { top: 1px; background: var(--p2); }
+    .journey-fill-p3 { bottom: 0; background: var(--p3); }
 
     .track-pin {
       position: absolute;
@@ -308,6 +328,7 @@
     .track-pin:hover { transform: translate(-50%, -50%) scale(1.25); }
     .track-pin.is-p1 { background: var(--p1); }
     .track-pin.is-p2 { background: var(--p2); }
+    .track-pin.is-p3 { background: var(--p3); }
 
     /* Open-Book Two-Column Layout (no boxed SaaS cards) */
     .page-shell {
@@ -425,6 +446,7 @@
 
     .dot-p1 { width: 8px; height: 8px; border-radius: 50%; background: var(--p1); display: inline-block; }
     .dot-p2 { width: 8px; height: 8px; border-radius: 50%; background: var(--p2); display: inline-block; }
+    .dot-p3 { width: 8px; height: 8px; border-radius: 50%; background: var(--p3); display: inline-block; }
 
     /* Main Reading Column — comfortable ~72ch line measure */
     .reading-col {
@@ -604,6 +626,7 @@
 
     .mini-ribbon.is-p1 { background: var(--p1); }
     .mini-ribbon.is-p2 { background: var(--p2); }
+    .mini-ribbon.is-p3 { background: var(--p3); }
 
     .chapter-count {
       font-size: 0.82rem;
@@ -681,10 +704,15 @@
       border-radius: 4px;
     }
 
-    .step-row.marked-both {
-      background: linear-gradient(90deg, var(--p1-soft) 0%, var(--bg-surface) 50%, var(--p2-soft) 100%);
-      border-left: 4px solid var(--p1);
-      box-shadow: inset 4px 0 0 var(--p2);
+    .step-row.marked-p3 {
+      background: var(--p3-soft);
+      border-left: 4px solid var(--p3);
+      border-radius: 4px;
+    }
+
+    .step-row.marked-multi {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--ink-primary);
       border-radius: 4px;
     }
 
@@ -719,6 +747,7 @@
 
     .ribbon-flag.is-p1 { background: var(--p1); }
     .ribbon-flag.is-p2 { background: var(--p2); }
+    .ribbon-flag.is-p3 { background: var(--p3); }
 
     .next-step-btn {
       border: 0;
@@ -813,6 +842,10 @@
     .mark-btn.is-p2:hover { background: var(--p2-soft); }
     .mark-btn.is-p2.active { background: var(--p2); border-color: var(--p2); color: #FFFFFF; }
 
+    .mark-btn.is-p3 { color: var(--p3); border-color: var(--p3-border); }
+    .mark-btn.is-p3:hover { background: var(--p3-soft); }
+    .mark-btn.is-p3.active { background: var(--p3); border-color: var(--p3); color: #FFFFFF; }
+
     @keyframes flashP1 {
       0%, 100% { box-shadow: 0 0 0 0 rgba(34, 85, 128, 0); }
       40% { box-shadow: 0 0 0 4px rgba(34, 85, 128, 0.35); }
@@ -823,8 +856,14 @@
       40% { box-shadow: 0 0 0 4px rgba(181, 49, 73, 0.35); }
     }
 
+    @keyframes flashP3 {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0); }
+      40% { box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.35); }
+    }
+
     .pulse-p1 { animation: flashP1 0.9s ease 2; }
     .pulse-p2 { animation: flashP2 0.9s ease 2; }
+    .pulse-p3 { animation: flashP3 0.9s ease 2; }
 
     /* Empty state */
     .empty-state {
@@ -922,8 +961,8 @@
 
     .field-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 10px;
     }
 
@@ -1021,6 +1060,7 @@
     .seg-btn:hover { color: var(--ink-primary); }
     .seg-btn.is-p1.selected { background: var(--p1); color: #FFFFFF; }
     .seg-btn.is-p2.selected { background: var(--p2); color: #FFFFFF; }
+    .seg-btn.is-p3.selected { background: var(--p3); color: #FFFFFF; }
 
     .active-hint {
       font-size: 0.8rem;
@@ -1035,6 +1075,11 @@
     .ribbon-btn.is-active-p2 {
       border-color: var(--p2);
       box-shadow: 0 0 0 1px var(--p2);
+    }
+
+    .ribbon-btn.is-active-p3 {
+      border-color: var(--p3);
+      box-shadow: 0 0 0 1px var(--p3);
     }
 
     /* Toast */
@@ -1076,10 +1121,14 @@
     }
 
     @media (max-width: 640px) {
-      .bar-inner { padding: 10px 14px 0; }
-      .ribbon-grid { gap: 8px; }
-      .ribbon-btn { padding: 8px 10px 8px 13px; }
+      .bar-inner { padding: 10px 12px 0; }
+      .ribbon-grid { gap: 6px; }
+      .ribbon-btn { padding: 7px 8px 7px 11px; }
+      .ribbon-name { font-size: 0.9rem; }
+      .ribbon-loc { font-size: 0.76rem; }
       .ribbon-cue { display: none; }
+      .field-grid { grid-template-columns: 1fr; }
+      .active-hint { display: none; }
       .page-shell { padding: 16px 14px 48px; }
       .step-row {
         grid-template-columns: 28px minmax(0, 1fr);
@@ -1132,7 +1181,8 @@
           <span class="active-label">Playing as</span>
           <div class="seg-toggle" role="group" aria-label="Active player">
             <button id="btnActiveP1" type="button" class="seg-btn is-p1 selected">Me</button>
-            <button id="btnActiveP2" type="button" class="seg-btn is-p2">Kid</button>
+            <button id="btnActiveP2" type="button" class="seg-btn is-p2">Kid 1</button>
+            <button id="btnActiveP3" type="button" class="seg-btn is-p3">Kid 2</button>
           </div>
         </div>
         <span id="activeHint" class="active-hint">Step buttons move Me only</span>
@@ -1154,22 +1204,35 @@
         <button id="btnJumpP2" type="button" class="ribbon-btn is-p2">
           <div class="ribbon-meta">
             <div class="ribbon-head">
-              <span id="p2NameHeader" class="ribbon-name">Kid</span>
+              <span id="p2NameHeader" class="ribbon-name">Kid 1</span>
               <span id="p2PctHeader" class="ribbon-pct">1%</span>
             </div>
             <p id="p2LocHeader" class="ribbon-loc">Step 9, Eastern Hucarea</p>
           </div>
           <span class="ribbon-cue">Go to spot</span>
         </button>
+
+        <button id="btnJumpP3" type="button" class="ribbon-btn is-p3">
+          <div class="ribbon-meta">
+            <div class="ribbon-head">
+              <span id="p3NameHeader" class="ribbon-name">Kid 2</span>
+              <span id="p3PctHeader" class="ribbon-pct">1%</span>
+            </div>
+            <p id="p3LocHeader" class="ribbon-loc">Step 9, Eastern Hucarea</p>
+          </div>
+          <span class="ribbon-cue">Go to spot</span>
+        </button>
       </div>
 
-      <!-- Dual Progress Track -->
+      <!-- Triple Progress Track -->
       <div class="journey-track">
         <div class="journey-rail">
           <div id="p1BarFill" class="journey-fill-p1" style="width: 1%"></div>
           <div id="p2BarFill" class="journey-fill-p2" style="width: 1%"></div>
+          <div id="p3BarFill" class="journey-fill-p3" style="width: 1%"></div>
           <button id="p1TrackPin" type="button" class="track-pin is-p1" style="left: 1%" aria-label="Jump to Player 1"></button>
           <button id="p2TrackPin" type="button" class="track-pin is-p2" style="left: 1%" aria-label="Jump to Player 2"></button>
+          <button id="p3TrackPin" type="button" class="track-pin is-p3" style="left: 1%" aria-label="Jump to Player 3"></button>
         </div>
       </div>
     </div>
@@ -1182,7 +1245,8 @@
         <h2 class="rail-title">Chapters</h2>
         <div class="rail-legend">
           <span><span class="legend-dot" style="background: var(--p1)"></span><span id="legendP1">Me</span></span>
-          <span><span class="legend-dot" style="background: var(--p2)"></span><span id="legendP2">Kid</span></span>
+          <span><span class="legend-dot" style="background: var(--p2)"></span><span id="legendP2">Kid 1</span></span>
+          <span><span class="legend-dot" style="background: var(--p3)"></span><span id="legendP3">Kid 2</span></span>
         </div>
       </div>
       <nav id="desktopChapterNav" class="chapter-nav"></nav>
@@ -1227,7 +1291,7 @@
       </div>
 
       <footer class="site-footer">
-        Walkthrough text from <a id="sourceFooterLink" href="#" target="_blank" rel="noopener noreferrer" class="guide-link">RPG Site: The Adventures of Elliot 100% Walkthrough</a>. Both bookmarks save automatically in this browser.
+        Walkthrough text from <a id="sourceFooterLink" href="#" target="_blank" rel="noopener noreferrer" class="guide-link">RPG Site: The Adventures of Elliot 100% Walkthrough</a>. All three bookmarks save automatically in this browser.
       </footer>
     </main>
   </div>
@@ -1266,13 +1330,17 @@
               <label for="inputP2Name" class="field-label" style="color: var(--p2)">Player 2 (Ruby)</label>
               <input id="inputP2Name" type="text" maxlength="16" class="field-input" />
             </div>
+            <div>
+              <label for="inputP3Name" class="field-label" style="color: var(--p3)">Player 3 (Green)</label>
+              <input id="inputP3Name" type="text" maxlength="16" class="field-input" />
+            </div>
           </div>
           <button id="btnSaveNames" type="button" class="primary-btn" style="width: 100%">Save names</button>
         </div>
 
         <div class="modal-section">
           <p class="modal-sub">Transfer progress</p>
-          <p class="modal-help">Copy this save code to restore both bookmarks on another device or browser.</p>
+          <p class="modal-help">Copy this save code to restore all three bookmarks on another device or browser.</p>
           <textarea id="backupCodeBox" rows="2" class="field-textarea"></textarea>
           <div class="btn-row">
             <button id="btnCopyBackup" type="button" class="icon-btn" style="height: 36px; justify-content: center;">Copy code</button>
@@ -1281,7 +1349,7 @@
         </div>
 
         <div class="modal-section" style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-          <span class="modal-help" style="margin: 0">Move both players back to Chapter 1</span>
+          <span class="modal-help" style="margin: 0">Move all three players back to Chapter 1</span>
           <button id="btnResetMarkers" type="button" class="danger-btn">Reset markers</button>
         </div>
       </div>
@@ -1334,9 +1402,12 @@
 
       const DEFAULT_STEP_ID = stepMap.has('step-9') ? 'step-9' : (stepOrder[0] ? stepOrder[0].id : null);
 
+      const PLAYER_KEYS = ['p1', 'p2', 'p3'];
+
       let state = {
         p1: { name: 'Me', stepId: DEFAULT_STEP_ID },
-        p2: { name: 'Kid', stepId: DEFAULT_STEP_ID },
+        p2: { name: 'Kid 1', stepId: DEFAULT_STEP_ID },
+        p3: { name: 'Kid 2', stepId: DEFAULT_STEP_ID },
         activePlayer: 'p1',
         darkMode: false,
         collapsedChapters: {},
@@ -1346,19 +1417,16 @@
 
       function applySavedObject(saved) {
         if (!saved || typeof saved !== 'object') return;
-        if (saved.p1 && saved.p1.stepId && stepMap.has(saved.p1.stepId)) {
-          state.p1.stepId = saved.p1.stepId;
-        }
-        if (saved.p1 && typeof saved.p1.name === 'string' && saved.p1.name.trim()) {
-          state.p1.name = saved.p1.name.trim().slice(0, 16);
-        }
-        if (saved.p2 && saved.p2.stepId && stepMap.has(saved.p2.stepId)) {
-          state.p2.stepId = saved.p2.stepId;
-        }
-        if (saved.p2 && typeof saved.p2.name === 'string' && saved.p2.name.trim()) {
-          state.p2.name = saved.p2.name.trim().slice(0, 16);
-        }
-        if (saved.activePlayer === 'p1' || saved.activePlayer === 'p2') state.activePlayer = saved.activePlayer;
+        PLAYER_KEYS.forEach((k) => {
+          if (saved[k] && saved[k].stepId && stepMap.has(saved[k].stepId)) {
+            state[k].stepId = saved[k].stepId;
+          }
+          if (saved[k] && typeof saved[k].name === 'string' && saved[k].name.trim()) {
+            const nm = saved[k].name.trim().slice(0, 16);
+            state[k].name = (k === 'p2' && nm === 'Kid' && !saved.p3) ? 'Kid 1' : nm;
+          }
+        });
+        if (PLAYER_KEYS.includes(saved.activePlayer)) state.activePlayer = saved.activePlayer;
         if (typeof saved.darkMode === 'boolean') state.darkMode = saved.darkMode;
         if (saved.collapsedChapters && typeof saved.collapsedChapters === 'object') {
           state.collapsedChapters = saved.collapsedChapters;
@@ -1385,10 +1453,10 @@
           const hash = (window.location.hash || '').replace(/^#/, '');
           if (hash) {
             const params = new URLSearchParams(hash);
-            const h1 = params.get('p1');
-            const h2 = params.get('p2');
-            if (h1 && stepMap.has(h1)) state.p1.stepId = h1;
-            if (h2 && stepMap.has(h2)) state.p2.stepId = h2;
+            PLAYER_KEYS.forEach((k) => {
+              const hk = params.get(k);
+              if (hk && stepMap.has(hk)) state[k].stepId = hk;
+            });
           }
         } catch (e) {}
       }
@@ -1397,6 +1465,7 @@
         const snapshot = {
           p1: state.p1,
           p2: state.p2,
+          p3: state.p3,
           activePlayer: state.activePlayer,
           darkMode: state.darkMode,
           collapsedChapters: state.collapsedChapters
@@ -1405,7 +1474,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
         } catch (e) {}
         try {
-          const newHash = `#p1=${encodeURIComponent(state.p1.stepId)}&p2=${encodeURIComponent(state.p2.stepId)}`;
+          const newHash = `#p1=${encodeURIComponent(state.p1.stepId)}&p2=${encodeURIComponent(state.p2.stepId)}&p3=${encodeURIComponent(state.p3.stepId)}`;
           if (window.location.hash !== newHash && window.history && window.history.replaceState) {
             window.history.replaceState(null, '', newHash);
           }
@@ -1417,6 +1486,7 @@
           const snapshot = {
             p1: state.p1,
             p2: state.p2,
+            p3: state.p3,
             activePlayer: state.activePlayer,
             darkMode: state.darkMode,
             collapsedChapters: state.collapsedChapters
@@ -1443,7 +1513,7 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast('Saved HTML copy with both bookmarks baked in');
+          showToast('Saved HTML copy with all three bookmarks baked in');
         } catch (e) {
           showToast('Could not download copy. Use Players & backup to copy your save code.');
         }
@@ -1488,59 +1558,47 @@
       }
 
       function updateHeaderUI() {
-        const p1Info = stepMap.get(state.p1.stepId) || stepOrder[0];
-        const p2Info = stepMap.get(state.p2.stepId) || stepOrder[0];
-        const p1Pct = getStepPct(state.p1.stepId);
-        const p2Pct = getStepPct(state.p2.stepId);
+        PLAYER_KEYS.forEach((k) => {
+          const cap = k.toUpperCase();
+          const info = stepMap.get(state[k].stepId) || stepOrder[0];
+          const pct = getStepPct(state[k].stepId);
+          const isAct = state.activePlayer === k;
 
-        document.getElementById('p1NameHeader').textContent = state.p1.name;
-        document.getElementById('p2NameHeader').textContent = state.p2.name;
-        document.getElementById('p1PctHeader').textContent = p1Pct + '%';
-        document.getElementById('p2PctHeader').textContent = p2Pct + '%';
+          document.getElementById(`${k}NameHeader`).textContent = state[k].name;
+          document.getElementById(`${k}PctHeader`).textContent = pct + '%';
+          document.getElementById(`${k}LocHeader`).textContent = `Step ${info.num}, ${info.sectionTitle}`;
+          document.getElementById(`${k}BarFill`).style.width = pct + '%';
 
-        document.getElementById('p1LocHeader').textContent = `Step ${p1Info.num}, ${p1Info.sectionTitle}`;
-        document.getElementById('p2LocHeader').textContent = `Step ${p2Info.num}, ${p2Info.sectionTitle}`;
+          const pin = document.getElementById(`${k}TrackPin`);
+          pin.style.left = Math.max(1.5, Math.min(98.5, pct)) + '%';
+          pin.title = `Go to ${state[k].name} (${pct}%)`;
 
-        document.getElementById('p1BarFill').style.width = p1Pct + '%';
-        document.getElementById('p2BarFill').style.width = p2Pct + '%';
-        document.getElementById('p1TrackPin').style.left = Math.max(1.5, Math.min(98.5, p1Pct)) + '%';
-        document.getElementById('p2TrackPin').style.left = Math.max(1.5, Math.min(98.5, p2Pct)) + '%';
-        document.getElementById('p1TrackPin').title = `Go to ${state.p1.name} (${p1Pct}%)`;
-        document.getElementById('p2TrackPin').title = `Go to ${state.p2.name} (${p2Pct}%)`;
+          document.getElementById(`legend${cap}`).textContent = state[k].name;
 
-        document.getElementById('legendP1').textContent = state.p1.name;
-        document.getElementById('legendP2').textContent = state.p2.name;
+          const seg = document.getElementById(`btnActive${cap}`);
+          seg.textContent = state[k].name;
+          seg.classList.toggle('selected', isAct);
+          seg.setAttribute('aria-pressed', String(isAct));
 
-        const isP1Active = state.activePlayer === 'p1';
-        const btnA1 = document.getElementById('btnActiveP1');
-        const btnA2 = document.getElementById('btnActiveP2');
-        btnA1.textContent = state.p1.name;
-        btnA2.textContent = state.p2.name;
-        btnA1.classList.toggle('selected', isP1Active);
-        btnA2.classList.toggle('selected', !isP1Active);
-        btnA1.setAttribute('aria-pressed', String(isP1Active));
-        btnA2.setAttribute('aria-pressed', String(!isP1Active));
+          document.getElementById(`btnJump${cap}`).classList.toggle(`is-active-${k}`, isAct);
+        });
 
-        const activeName = isP1Active ? state.p1.name : state.p2.name;
+        const activeName = state[state.activePlayer].name;
         document.getElementById('activeHint').textContent = `Step buttons move ${activeName} only`;
-        document.getElementById('btnJumpP1').classList.toggle('is-active-p1', isP1Active);
-        document.getElementById('btnJumpP2').classList.toggle('is-active-p2', !isP1Active);
       }
 
       function renderChapterNavs() {
-        const p1Ch = (stepMap.get(state.p1.stepId) || {}).chapterId;
-        const p2Ch = (stepMap.get(state.p2.stepId) || {}).chapterId;
+        const pCh = {};
+        PLAYER_KEYS.forEach((k) => { pCh[k] = (stepMap.get(state[k].stepId) || {}).chapterId; });
 
         const html = DATA.chapters.map((ch) => {
-          const hasP1 = ch.id === p1Ch;
-          const hasP2 = ch.id === p2Ch;
+          const hereKeys = PLAYER_KEYS.filter((k) => pCh[k] === ch.id);
           const count = ch.sections.reduce((acc, s) => acc + s.items.length, 0);
           return `
-            <button type="button" data-ch-jump="${ch.id}" class="nav-item ${(hasP1 || hasP2) ? 'has-player' : ''}">
+            <button type="button" data-ch-jump="${ch.id}" class="nav-item ${hereKeys.length ? 'has-player' : ''}">
               <span class="nav-label">${escapeHtml(ch.title)}</span>
               <span class="nav-right">
-                ${hasP1 ? `<span class="dot-p1" title="${escapeHtml(state.p1.name)} is in this chapter"></span>` : ''}
-                ${hasP2 ? `<span class="dot-p2" title="${escapeHtml(state.p2.name)} is in this chapter"></span>` : ''}
+                ${hereKeys.map((k) => `<span class="dot-${k}" title="${escapeHtml(state[k].name)} is in this chapter"></span>`).join('')}
                 <span class="nav-count">${count}</span>
               </span>
             </button>
@@ -1559,7 +1617,7 @@
 
       function itemMatches(item) {
         if (state.filter === 'marked') {
-          if (item.id !== state.p1.stepId && item.id !== state.p2.stepId) return false;
+          if (!PLAYER_KEYS.some((k) => item.id === state[k].stepId)) return false;
         } else if (state.filter !== 'all') {
           if (!item.tags.includes(state.filter)) return false;
         }
@@ -1583,28 +1641,27 @@
       }
 
       function renderStepRowHtml(it) {
-        const isP1 = state.p1.stepId === it.id;
-        const isP2 = state.p2.stepId === it.id;
-        const isBoth = isP1 && isP2;
+        const hereKeys = PLAYER_KEYS.filter((k) => state[k].stepId === it.id);
 
         let cls = 'step-row';
         if (it.t === 'quest') cls += ' is-quest';
         else if (it.t === 'note') cls += ' is-note';
-        if (isBoth) cls += ' marked-both';
-        else if (isP1) cls += ' marked-p1';
-        else if (isP2) cls += ' marked-p2';
-
-        const p1Esc = escapeHtml(state.p1.name);
-        const p2Esc = escapeHtml(state.p2.name);
+        if (hereKeys.length > 1) cls += ' marked-multi';
+        else if (hereKeys.length === 1) cls += ` marked-${hereKeys[0]}`;
 
         const activeKey = state.activePlayer;
-        const activeNameEsc = activeKey === 'p1' ? p1Esc : p2Esc;
-        const isActiveHere = activeKey === 'p1' ? isP1 : isP2;
+        const activeNameEsc = escapeHtml(state[activeKey].name);
+        const isActiveHere = state[activeKey].stepId === it.id;
 
-        const activeFlags = (isP1 || isP2) ? `
+        const activeFlags = hereKeys.length ? `
           <div class="active-ribbons">
-            ${isP1 ? `<span class="ribbon-flag is-p1">${p1Esc} is here${activeKey === 'p1' ? ` <button type="button" data-advance="p1" class="next-step-btn" title="Move ${p1Esc} to the next step">Next step</button>` : ''}</span>` : ''}
-            ${isP2 ? `<span class="ribbon-flag is-p2">${p2Esc} is here${activeKey === 'p2' ? ` <button type="button" data-advance="p2" class="next-step-btn" title="Move ${p2Esc} to the next step">Next step</button>` : ''}</span>` : ''}
+            ${hereKeys.map((k) => {
+              const nm = escapeHtml(state[k].name);
+              const nextBtn = k === activeKey
+                ? ` <button type="button" data-advance="${k}" class="next-step-btn" title="Move ${nm} to the next step">Next step</button>`
+                : '';
+              return `<span class="ribbon-flag is-${k}">${nm} is here${nextBtn}</span>`;
+            }).join('')}
           </div>
         ` : '';
 
@@ -1627,8 +1684,8 @@
         const container = document.getElementById('walkthroughContainer');
         const emptyState = document.getElementById('emptyState');
         const isFiltering = Boolean(state.search || state.filter !== 'all');
-        const p1Ch = (stepMap.get(state.p1.stepId) || {}).chapterId;
-        const p2Ch = (stepMap.get(state.p2.stepId) || {}).chapterId;
+        const pCh = {};
+        PLAYER_KEYS.forEach((k) => { pCh[k] = (stepMap.get(state[k].stepId) || {}).chapterId; });
 
         let totalShown = 0;
         const chHtmlList = [];
@@ -1658,8 +1715,7 @@
           if (!chMatches) return;
 
           const isCollapsed = !isFiltering && Boolean(state.collapsedChapters[ch.id]);
-          const hasP1 = ch.id === p1Ch;
-          const hasP2 = ch.id === p2Ch;
+          const hereChKeys = PLAYER_KEYS.filter((k) => pCh[k] === ch.id);
 
           chHtmlList.push(`
             <section id="${ch.id}" class="chapter-block">
@@ -1669,8 +1725,7 @@
                   <h2 class="chapter-heading">${escapeHtml(ch.title)}</h2>
                 </span>
                 <span class="chapter-badges">
-                  ${hasP1 ? `<span class="mini-ribbon is-p1">${escapeHtml(state.p1.name)}</span>` : ''}
-                  ${hasP2 ? `<span class="mini-ribbon is-p2">${escapeHtml(state.p2.name)}</span>` : ''}
+                  ${hereChKeys.map((k) => `<span class="mini-ribbon is-${k}">${escapeHtml(state[k].name)}</span>`).join('')}
                   <span class="chapter-count">${chMatches}</span>
                 </span>
               </button>
@@ -1688,7 +1743,7 @@
       }
 
       function setActivePlayer(playerKey) {
-        if (playerKey !== 'p1' && playerKey !== 'p2') return;
+        if (!PLAYER_KEYS.includes(playerKey)) return;
         if (state.activePlayer === playerKey) return;
         state.activePlayer = playerKey;
         saveState();
@@ -1748,8 +1803,8 @@
         const el = document.getElementById(stepId);
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const pulseCls = playerKey === 'p1' ? 'pulse-p1' : 'pulse-p2';
-        el.classList.remove('pulse-p1', 'pulse-p2');
+        const pulseCls = `pulse-${playerKey}`;
+        el.classList.remove('pulse-p1', 'pulse-p2', 'pulse-p3');
         void el.offsetWidth;
         el.classList.add(pulseCls);
         setTimeout(() => el.classList.remove(pulseCls), 2000);
@@ -1769,7 +1824,8 @@
       function openSettings() {
         document.getElementById('inputP1Name').value = state.p1.name;
         document.getElementById('inputP2Name').value = state.p2.name;
-        document.getElementById('backupCodeBox').value = JSON.stringify({ p1: state.p1, p2: state.p2 });
+        document.getElementById('inputP3Name').value = state.p3.name;
+        document.getElementById('backupCodeBox').value = JSON.stringify({ p1: state.p1, p2: state.p2, p3: state.p3 });
         document.getElementById('settingsModal').classList.add('open');
       }
 
@@ -1800,10 +1856,13 @@
       // Event wiring
       document.getElementById('btnActiveP1').addEventListener('click', () => setActivePlayer('p1'));
       document.getElementById('btnActiveP2').addEventListener('click', () => setActivePlayer('p2'));
+      document.getElementById('btnActiveP3').addEventListener('click', () => setActivePlayer('p3'));
       document.getElementById('btnJumpP1').addEventListener('click', () => scrollToStep(state.p1.stepId, 'p1'));
       document.getElementById('btnJumpP2').addEventListener('click', () => scrollToStep(state.p2.stepId, 'p2'));
+      document.getElementById('btnJumpP3').addEventListener('click', () => scrollToStep(state.p3.stepId, 'p3'));
       document.getElementById('p1TrackPin').addEventListener('click', () => scrollToStep(state.p1.stepId, 'p1'));
       document.getElementById('p2TrackPin').addEventListener('click', () => scrollToStep(state.p2.stepId, 'p2'));
+      document.getElementById('p3TrackPin').addEventListener('click', () => scrollToStep(state.p3.stepId, 'p3'));
 
       document.getElementById('btnTheme').addEventListener('click', () => {
         state.darkMode = !state.darkMode;
@@ -1902,8 +1961,10 @@
       document.getElementById('btnSaveNames').addEventListener('click', () => {
         const n1 = document.getElementById('inputP1Name').value.trim();
         const n2 = document.getElementById('inputP2Name').value.trim();
+        const n3 = document.getElementById('inputP3Name').value.trim();
         if (n1) state.p1.name = n1.slice(0, 16);
         if (n2) state.p2.name = n2.slice(0, 16);
+        if (n3) state.p3.name = n3.slice(0, 16);
         saveState();
         updateHeaderUI();
         renderChapterNavs();
@@ -1920,10 +1981,10 @@
         try {
           const parsed = JSON.parse(document.getElementById('backupCodeBox').value.trim());
           if (!parsed || !parsed.p1 || !parsed.p2) throw new Error('Invalid');
-          if (parsed.p1.stepId && stepMap.has(parsed.p1.stepId)) state.p1.stepId = parsed.p1.stepId;
-          if (parsed.p1.name) state.p1.name = String(parsed.p1.name).trim().slice(0, 16) || 'Me';
-          if (parsed.p2.stepId && stepMap.has(parsed.p2.stepId)) state.p2.stepId = parsed.p2.stepId;
-          if (parsed.p2.name) state.p2.name = String(parsed.p2.name).trim().slice(0, 16) || 'Kid';
+          PLAYER_KEYS.forEach((k) => {
+            if (parsed[k] && parsed[k].stepId && stepMap.has(parsed[k].stepId)) state[k].stepId = parsed[k].stepId;
+            if (parsed[k] && parsed[k].name) state[k].name = String(parsed[k].name).trim().slice(0, 16) || state[k].name;
+          });
           saveState();
           updateHeaderUI();
           renderChapterNavs();
@@ -1951,6 +2012,7 @@
         btnResetMarkers.textContent = 'Reset markers';
         state.p1.stepId = DEFAULT_STEP_ID;
         state.p2.stepId = DEFAULT_STEP_ID;
+        state.p3.stepId = DEFAULT_STEP_ID;
         saveState();
         updateHeaderUI();
         renderChapterNavs();
